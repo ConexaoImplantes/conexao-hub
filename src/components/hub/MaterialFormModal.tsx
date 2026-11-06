@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { colorMix } from '../../lib/utils';
 import { toast } from '@/hooks/use-toast';
 import { normalizeTitle, missingProtectedTerms } from '../../lib/glossary';
+import { MaterialEmbed } from './MaterialEmbed';
 
 interface TypeCardProps {
   value: MaterialType;
@@ -68,7 +69,11 @@ const VideoPreview = ({ url }: { url: string }) => {
   if (embedUrl) {
       return (
         <div className="mt-3 rounded-xl overflow-hidden bg-black aspect-video relative shadow-lg group">
-             <iframe src={embedUrl} className="w-full h-full" allowFullScreen title="Preview" />
+             {cleanUrl.includes('drive.google.com') ? (
+               <MaterialEmbed src={embedUrl} className="w-full h-full" allowFullScreen title="Preview" />
+             ) : (
+               <iframe src={embedUrl} className="w-full h-full" allowFullScreen title="Preview" />
+             )}
              <div className="absolute top-2 right-2 bg-black/70 text-white text-[10px] px-2 py-1 rounded backdrop-blur-md pointer-events-none">
                 Preview
              </div>
