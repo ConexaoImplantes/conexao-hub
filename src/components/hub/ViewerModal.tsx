@@ -1,8 +1,9 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Material, Language, MaterialType } from '../../types';
-import { X, ExternalLink, RefreshCw, Youtube, Headphones, Globe, Download, CheckCircle2, Loader2 } from 'lucide-react';
+import { X, Youtube, Headphones, Download, CheckCircle2, Loader2 } from 'lucide-react';
 import { colorMix } from '../../lib/utils';
+import { MaterialEmbed } from './MaterialEmbed';
 
 interface ViewerModalProps {
   material: Material | null;
@@ -315,7 +316,7 @@ export const ViewerModal: React.FC<ViewerModalProps> = ({ material, language, on
                 : getOfficeViewerUrl(asset.url);
               return (
                 <div className="w-full h-full pt-16 sm:pt-20 pb-4 px-2 sm:px-4">
-                  <iframe
+                  <MaterialEmbed
                     key={src}
                     src={src}
                     className="w-full h-full rounded-lg bg-white shadow-2xl"
@@ -361,12 +362,12 @@ export const ViewerModal: React.FC<ViewerModalProps> = ({ material, language, on
                     </div>
                   </div>
                   <h3 className="text-xl font-bold text-white text-center">{displayTitle}</h3>
-                  <iframe
+                  <MaterialEmbed
                     src={embedConfig.embedUrl}
                     className="w-full max-w-lg h-20 rounded-lg"
                     title="Audio Player"
                     allow="autoplay; encrypted-media"
-                    sandbox="allow-scripts allow-same-origin allow-popups"
+                    sandbox="allow-scripts allow-same-origin"
                     onLoad={() => setIsLoading(false)}
                     style={{ border: 'none' }} />
                   
@@ -415,7 +416,7 @@ export const ViewerModal: React.FC<ViewerModalProps> = ({ material, language, on
           if (material.type === 'pdf') {
             return (
               <div className="w-full h-full max-w-6xl mx-auto pt-16 sm:pt-20 pb-4 px-2 sm:px-4">
-                <iframe
+                <MaterialEmbed
                   src={`${resolvedUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
                   className="w-full h-full rounded-lg bg-white shadow-2xl"
                   title="PDF Viewer"
@@ -444,13 +445,13 @@ export const ViewerModal: React.FC<ViewerModalProps> = ({ material, language, on
             if (embedConfig.provider === 'Google Drive') {
               return (
                 <div className="w-full h-full flex flex-col items-center justify-center relative pt-16 sm:pt-20">
-                  <iframe
+                  <MaterialEmbed
                     key={embedConfig.embedUrl}
                     src={embedConfig.embedUrl}
                     className="w-full h-full border-none bg-transparent relative z-10"
                     title="Google Drive Video Player"
                     allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                    sandbox="allow-forms allow-presentation allow-same-origin allow-scripts allow-popups"
+                    sandbox="allow-forms allow-presentation allow-same-origin allow-scripts"
                     referrerPolicy="no-referrer"
                     allowFullScreen
                     onLoad={() => setIsLoading(false)}
