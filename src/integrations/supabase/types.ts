@@ -22,6 +22,7 @@ export type Database = {
           timestamp: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           language?: Database["public"]["Enums"]["app_language"]
@@ -61,6 +62,7 @@ export type Database = {
           user_name: string
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -98,6 +100,7 @@ export type Database = {
           material_id: string
           order_index: number
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           id?: string
@@ -138,6 +141,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id: string
           completed_at?: string | null
@@ -177,9 +181,10 @@ export type Database = {
           description: Json | null
           id: string
           points: number
-          title: Json
+          title: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           allowed_roles?: Database["public"]["Enums"]["app_role"][]
@@ -188,7 +193,7 @@ export type Database = {
           description?: Json | null
           id?: string
           points?: number
-          title?: Json
+          title?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
@@ -199,7 +204,7 @@ export type Database = {
           description?: Json | null
           id?: string
           points?: number
-          title?: Json
+          title?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -214,6 +219,7 @@ export type Database = {
           order_index: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -251,6 +257,7 @@ export type Database = {
           used_at: string | null
           used_by: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           expires_at?: string
@@ -303,6 +310,7 @@ export type Database = {
           subtitle_url: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -341,10 +349,11 @@ export type Database = {
           id: string
           points: number
           tags: string[]
-          title: Json
+          title: NonNullable<Json>
           type: Database["public"]["Enums"]["material_type"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           allowed_roles?: Database["public"]["Enums"]["app_role"][]
@@ -354,7 +363,7 @@ export type Database = {
           id?: string
           points?: number
           tags?: string[]
-          title?: Json
+          title?: NonNullable<Json>
           type?: Database["public"]["Enums"]["material_type"]
           updated_at?: string
         }
@@ -367,7 +376,7 @@ export type Database = {
           id?: string
           points?: number
           tags?: string[]
-          title?: Json
+          title?: NonNullable<Json>
           type?: Database["public"]["Enums"]["material_type"]
           updated_at?: string
         }
@@ -382,6 +391,7 @@ export type Database = {
           module: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -409,12 +419,13 @@ export type Database = {
           id: string
           name: string
           points: number
-          preferences: Json
+          preferences: NonNullable<Json>
           rejection_reason: string | null
           status: Database["public"]["Enums"]["app_status"]
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           allowed_types?: Database["public"]["Enums"]["material_type"][] | null
           created_at?: string
@@ -423,7 +434,7 @@ export type Database = {
           id: string
           name: string
           points?: number
-          preferences?: Json
+          preferences?: NonNullable<Json>
           rejection_reason?: string | null
           status?: Database["public"]["Enums"]["app_status"]
           updated_at?: string
@@ -437,7 +448,7 @@ export type Database = {
           id?: string
           name?: string
           points?: number
-          preferences?: Json
+          preferences?: NonNullable<Json>
           rejection_reason?: string | null
           status?: Database["public"]["Enums"]["app_status"]
           updated_at?: string
@@ -451,6 +462,7 @@ export type Database = {
           permission_key: string
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           granted_at?: string
           permission_key: string
@@ -482,6 +494,7 @@ export type Database = {
           invite_token_id: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -507,31 +520,32 @@ export type Database = {
       system_config: {
         Row: {
           app_name: string
-          environment_maintenance: Json
-          environment_themes: Json
+          environment_maintenance: NonNullable<Json>
+          environment_themes: NonNullable<Json>
           id: number
           logo_url: string | null
-          theme_dark: Json
+          theme_dark: NonNullable<Json>
           updated_at: string
           webhook_url: string | null
         }
+        ComputedFields: never
         Insert: {
           app_name?: string
-          environment_maintenance?: Json
-          environment_themes?: Json
+          environment_maintenance?: NonNullable<Json>
+          environment_themes?: NonNullable<Json>
           id?: number
           logo_url?: string | null
-          theme_dark?: Json
+          theme_dark?: NonNullable<Json>
           updated_at?: string
           webhook_url?: string | null
         }
         Update: {
           app_name?: string
-          environment_maintenance?: Json
-          environment_themes?: Json
+          environment_maintenance?: NonNullable<Json>
+          environment_themes?: NonNullable<Json>
           id?: number
           logo_url?: string | null
-          theme_dark?: Json
+          theme_dark?: NonNullable<Json>
           updated_at?: string
           webhook_url?: string | null
         }
@@ -545,6 +559,7 @@ export type Database = {
           permission_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -580,6 +595,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           collection_id?: string | null
           completed_at?: string | null
@@ -623,6 +639,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
@@ -647,6 +664,7 @@ export type Database = {
           theme_dark: Json | null
           updated_at: string | null
         }
+        ComputedFields: never
         Relationships: []
       }
     }
@@ -660,7 +678,7 @@ export type Database = {
         Returns: string[]
       }
       get_public_config: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           app_name: string
           environment_maintenance: Json
